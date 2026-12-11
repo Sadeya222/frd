@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Fieldnote — Open-Source Fediverse Product &amp; Architecture Proposal</title>
+  <style>
+    :root {
+      --primary: #0F172A;
+      --accent: #0F766E;
+      --accent-soft: #F0FDFA;
+      --accent-border: #99F6E4;
+      --surface: #F8FAFC;
+      --border: #CBD5E1;
+      --text: #1E293B;
+      --muted: #475569;
+      --bg: #FFFFFF;
+    }
+
+    @page {
+      size: A4;
+      margin: 14mm 15mm 16mm;
+      background: var(--bg);
+      @bottom-left {
+        content: "Fieldnote — Fediverse Product Strategy & Architecture Proposal";
+        font-family: Inter, 'DejaVu Sans', sans-serif;
+        font-size: 9pt;
+        color: var(--muted);
+      }
+      @bottom-right {
+        content: "Page " counter(page) " of " counter(pages);
+        font-family: Inter, 'DejaVu Sans', sans-serif;
+        font-size: 9pt;
+        font-weight: 600;
+        color: var(--muted);
+      }
+    }
+    @page :first {
+      @bottom-left { content: none; }
+      @bottom-right { content: none; }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: transparent; }
+    body {
+      font-family: Inter, 'DejaVu Sans', sans-serif;
+      font-size: 10.5pt;
+      line-height: 1.46;
+      color: var(--text);
+    }
+    @media screen {
+      html, body { background: var(--bg); }
+      body { max-width: 860px; margin: 0 auto; padding: 24px 32px; }
+    }
+
+    main.document-flow { width: 100%; }
+
+    .hero-banner {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-radius: 8px;
+      padding: 14px 20px;
+      margin-bottom: 12px;
+      border-bottom: 4px solid var(--accent);
+    }
+    .hero-kicker {
+      font-family: 'DejaVu Sans Mono', monospace;
+      font-size: 9pt;
+      font-weight: 700;
+      color: var(--accent-border);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .hero-banner h1 {
+      font-size: 20pt;
+      font-weight: 800;
+      line-height: 1.18;
+      margin: 0 0 8px 0;
+      color: #FFFFFF;
+    }
+    .hero-subtitle {
+      font-size: 11pt;
+      color: #E2E8F0;
+      margin: 0;
+      line-height: 1.4;
+    }
+
+    h2 {
+      font-size: 14.5pt;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 14px 0 6px 0;
+      padding-bottom: 4px;
+      border-bottom: 2px solid var(--accent);
+      break-after: avoid;
+    }
+    h3 {
+      font-size: 11.5pt;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 12px 0 5px 0;
+      break-after: avoid;
+    }
+    p { margin: 0 0 8px 0; }
+    ul, ol { margin: 0 0 9px 0; padding-inline-start: 20px; }
+    li { margin-bottom: 4px; }
+    code {
+      font-family: 'DejaVu Sans Mono', monospace;
+      font-size: 9.5pt;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: 1px 4px;
+    }
+
+    .tag {
+      font-family: 'DejaVu Sans Mono', monospace;
+      font-size: 9pt;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: 3px;
+      padding: 0 4px;
+    }
+
+    .callout {
+      background: var(--accent-soft);
+      border-inline-start: 4px solid var(--accent);
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin: 10px 0 12px 0;
+      break-inside: avoid;
+    }
+    .callout-title {
+      font-weight: 700;
+      font-size: 10.5pt;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 10px 0;
+      break-inside: auto;
+    }
+    th, td {
+      text-align: start;
+      padding: 5px 8px;
+      font-size: 10pt;
+      line-height: 1.38;
+      vertical-align: top;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: var(--primary);
+      color: #FFFFFF;
+      font-weight: 700;
+      border-bottom: 2px solid var(--accent);
+    }
+    tbody tr:nth-child(even) { background: var(--surface); }
+    tr { break-inside: avoid; }
+    th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+    figure {
+      margin: 10px 0 12px 0;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px;
+      background: var(--surface);
+      break-inside: avoid;
+    }
+    figure img {
+      width: auto;
+      max-width: 100%;
+      max-height: 300px;
+      height: auto;
+      margin: 0 auto;
+      display: block;
+      border-radius: 4px;
+    }
+    figure.mobile-fig img {
+      max-height: 330px;
+      width: auto;
+      margin: 0 auto;
+    }
+    figcaption {
+      font-size: 9pt;
+      color: var(--muted);
+      margin-top: 6px;
+      text-align: center;
+    }
+
+    .two-col-fig {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 12px;
+      align-items: start;
+      margin: 8px 0 12px 0;
+      break-inside: avoid;
+    }
+    .two-col-fig figure { margin: 0; }
+    .page-break { break-before: page; }
+  </style>
+</head>
+<body>
+<main class="document-flow">
+
+  <!-- PAGE 1: EXECUTIVE SUMMARY & PRODUCT THESIS -->
+  <div class="hero-banner">
+    <div class="hero-kicker">Open-Source Fediverse Platform Proposal • Contest Submission</div>
+    <h1>Fieldnote: Living Build Logs &amp; Collaborative Timelines for Builders</h1>
+    <p class="hero-subtitle">An independent, ActivityPub-federated workspace where hardware makers, indie toolmakers, and civic researchers turn 60-second daily updates into structured, forkable project documentation.</p>
+  </div>
+
+  <h2>Executive Summary &amp; Product Thesis</h2>
+  <p><strong>The Problem:</strong> Independent builders working across multi-week hardware, open-source software, and civic sensor projects lack a home for work-in-progress (WIP) documentation. Chronological microblogs (Mastodon, X) bury yesterday's schematic under today's stream noise. Real-time chats (Discord) trap hard-won debugging fixes in unsearchable scrollback. Long-form blogs (Ghost, Substack) impose too much editorial friction for a quick bench update.</p>
+  <p><strong>The Thesis:</strong> <strong>Fieldnote</strong> is a standalone, open-source platform where creators publish 60-second <strong>Build Log Entries</strong> tagged with explicit engineering states (<code>PROTOTYPE</code>, <code>BLOCKED</code>, <code>SOLVED</code>, <code>SHIPPED</code>). Locally, entries automatically assemble into a chronological <strong>Living Project Timeline</strong>. Over ActivityPub, each log federates out as a readable <code>Note</code> or <code>Article</code> to Mastodon, Misskey, and Pixelfed followers.</p>
+  <p><strong>Why ActivityPub Amplifies Rather Than Defines the Product:</strong> Federation is our distribution and peer-debugging bus, not our core data model. A creator does not need to understand ActivityPub to maintain a Living Project Timeline, embed a changelog badge in a GitHub README, or subscribe via RSS. However, when a builder marks an entry <code>BLOCKED</code>, ActivityPub broadcasts that blocker to thousands of domain specialists across existing Fediverse servers—and Fieldnote's signature interaction lets the author promote any helpful remote reply directly into permanent project documentation.</p>
+
+  <h3>At-a-Glance Product &amp; Architecture Summary</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 24%;">Dimension</th>
+        <th style="width: 76%;">Fieldnote Specification (v1 MVP)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Initial Target Audience</strong></td>
+        <td>Independent hardware builders, open-source maintainers, indie toolmakers, and civic researchers publishing multi-week WIP build logs.</td>
+      </tr>
+      <tr>
+        <td><strong>Core Value &amp; Retention Loop</strong></td>
+        <td>60-second log capture &rarr; Living Project Timeline &rarr; Fediverse <code>BLOCKED</code> triage &rarr; <strong>Promote to Milestone</strong> / <strong>Branch Sub-Log</strong>.</td>
+      </tr>
+      <tr>
+        <td><strong>Signature Differentiator</strong></td>
+        <td><strong>Reply-to-Milestone Promotion &amp; Project Branching:</strong> converts cross-instance replies into pinned, attributable project milestones.</td>
+      </tr>
+      <tr>
+        <td><strong>Architecture &amp; Stack</strong></td>
+        <td>Clean-slate modular monolith (Python/Django + Celery, PostgreSQL 16 + JSONB, Redis, Cloudflare R2) — <em>not</em> a Mastodon fork.</td>
+      </tr>
+      <tr>
+        <td><strong>Client &amp; Accessibility</strong></td>
+        <td>Responsive Web + PWA (HTMX/Alpine/TS), WCAG 2.1 AA (4.5:1+ contrast, mandatory alt-text, 48px touch targets, <code>J/K/C/P</code> keys).</td>
+      </tr>
+      <tr>
+        <td><strong>Delivery &amp; Operating Cost</strong></td>
+        <td>13-week phased roadmap <span class="tag">[Estimate]</span>; ~$65–$110/mo infrastructure at 1,000 MAU <span class="tag">[Assumption]</span>.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <div class="callout-title">Why Standalone Backend (Not a Mastodon Fork or Client Wrapper)</div>
+    <p style="margin:0;">Mastodon models flat, ephemeral <code>Status</code> threads. Hacking multi-week project hierarchies, status-state transitions, milestone promotions, and sub-log branching onto Mastodon's Ruby/Rails schema creates brittle migrations and poor query performance. Fieldnote owns its relational domain model (<code>Project</code>, <code>BuildLog</code>, <code>Milestone</code>, <code>Branch</code>) and exposes clean ActivityPub actors and objects.</p>
+  </div>
+
+  <!-- PAGE 2: SECTION 1 - PRODUCT VISION & INITIAL AUDIENCE -->
+  
+  <h2>1. Product Vision &amp; Initial Audience (25% Weight)</h2>
+  <p><strong>Primary Persona — Maya (Independent Environmental Hardware Builder):</strong> Maya designs solar-powered LoRaWAN watershed sensors over 8–12 week cycles. She posts bench photos, oscilloscope captures, and KiCad snippets 2–3 times a week. She already has peers on <code>fosstodon.org</code> and <code>mastodon.social</code>, but hates losing debugging threads in Discord and refuses to spend Sunday evenings formatting a Ghost blog post.</p>
+  <p><strong>Everyday Retention Loop:</strong> (1) <em>Capture:</em> Maya logs a 60-second update with a <code>BLOCKED</code> tag and mandatory alt-text. (2) <em>Federate:</em> Fieldnote dispatches an ActivityPub <code>Note</code> with a canonical timeline link. (3) <em>Debug:</em> Remote engineers reply from Mastodon or Misskey. (4) <em>Curate:</em> Maya clicks <strong>Promote to Milestone</strong>, pinning the fix as <code>SOLVED</code> with full cross-instance attribution. (5) <em>Compound:</em> Her Living Timeline becomes a clean, searchable reference that draws new followers via GitHub README badges and RSS.</p>
+
+  <h3>Competitive Gap Analysis</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 18%;">Capability</th>
+        <th style="width: 20%;">Mastodon / Elk</th>
+        <th style="width: 20%;">Discord</th>
+        <th style="width: 20%;">Substack / Ghost</th>
+        <th style="width: 22%;">Fieldnote (Ours)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Multi-Week Project Continuity</strong></td>
+        <td>Buried in chronological stream</td>
+        <td>Lost in channel scrollback</td>
+        <td>Manual links between essays</td>
+        <td><strong>Auto-assembled Living Timeline</strong></td>
+      </tr>
+      <tr>
+        <td><strong>Daily Capture Friction</strong></td>
+        <td>Low (~30s), but no structure</td>
+        <td>Very low (~15s), noisy</td>
+        <td>High (30–90m editorial)</td>
+        <td><strong>Low (~60s) + status tags</strong></td>
+      </tr>
+      <tr>
+        <td><strong>Reply Curation &amp; Attribution</strong></td>
+        <td>Linear thread; fixes get buried</td>
+        <td>Pinned msgs hit 50-item cap</td>
+        <td>Isolated comment section</td>
+        <td><strong>Promote to Milestone + Branch</strong></td>
+      </tr>
+      <tr>
+        <td><strong>Open Discovery &amp; Federation</strong></td>
+        <td>Full ActivityPub</td>
+        <td>Walled garden (no web index)</td>
+        <td>Email + web; weak AP</td>
+        <td><strong>Full ActivityPub + RSS + Badges</strong></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Falsifiable Product Hypotheses to Validate in Phase 0–3</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 10%;">ID</th>
+        <th style="width: 58%;">Falsifiable Statement <span class="tag">[Hypothesis]</span></th>
+        <th style="width: 32%;">Validation Threshold (90 Days)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>H1</strong></td>
+        <td>60-second status-tagged logging increases weekly creator posting cadence compared to long-form devblogs.</td>
+        <td>&ge; 45% of active creators publish &ge; 2 logs/week <span class="tag">[Hypothesis]</span>.</td>
+      </tr>
+      <tr>
+        <td><strong>H2</strong></td>
+        <td>Surfacing <code>BLOCKED</code> logs in the triage rail drives cross-instance replies that authors promote to milestones.</td>
+        <td>&ge; 25% of <code>BLOCKED</code> logs receive a promoted fix <span class="tag">[Hypothesis]</span>.</td>
+      </tr>
+      <tr>
+        <td><strong>H3</strong></td>
+        <td>Starter Packs + Mastodon handle import prevent Day-1 empty-feed churn during onboarding.</td>
+        <td>&ge; 65% of signups follow &ge; 5 accounts in Step 2 <span class="tag">[Hypothesis]</span>.</td>
+      </tr>
+      <tr>
+        <td><strong>H4</strong></td>
+        <td>1-click GitHub README live changelog badges generate organic builder signups without paid acquisition.</td>
+        <td>&ge; 20% of new signups arrive via README/timeline embeds <span class="tag">[Hypothesis]</span>.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- PAGE 3: SECTION 2 - DISTINCTIVE EXPERIENCE, UX & WIREFRAMES (PART 1) -->
+  <h2>2. Distinctive Experience, UX &amp; Wireframes (20% Weight)</h2>
+  <p><strong>Signature Feature — Reply-to-Milestone Promotion &amp; Project Branching:</strong> When any Fediverse user (local or remote on Mastodon/GoToSocial/Misskey) replies with a schematic tweak, firmware patch, or test result, the project author can invoke two first-class actions directly on the reply: <strong>Promote to Milestone</strong> (converts the reply into a numbered, pinned milestone node on the Living Timeline with automatic <code>@user@instance</code> credit and flips status to <code>SOLVED</code>) or <strong>Branch Sub-Log</strong> (forks the reply into a parallel variant sub-timeline, e.g., an alternate PCB revision, linked back to the parent project).</p>
+
+  <figure>
+    <img src="../wireframes/Wireframe_01_Onboarding.png" alt="Wireframe 01: Desktop Onboarding and Cold-Start Setup">
+    <figcaption><strong>Figure 1 (1440&times;900):</strong> Onboarding &amp; Cold-Start Setup — WebAuthn passkeys, portable <code>@handle@fieldnote.org</code> explanation, and Starter Packs eliminate empty-feed churn.</figcaption>
+  </figure>
+
+  <figure>
+    <img src="../wireframes/Wireframe_02_Home_Feed.png" alt="Wireframe 02: Desktop Home Stream and Active Projects View">
+    <figcaption><strong>Figure 2 (1440&times;900):</strong> Home Stream &amp; Active Projects — Project Cards with icon+text status pills, remote Mastodon/Misskey reply badges, and the <code>BLOCKED</code> triage rail.</figcaption>
+  </figure>
+
+  <!-- PAGE 4: SECTION 2 - WIREFRAMES (PART 2) & MOBILE/PWA STRATEGY -->
+  <figure>
+    <img src="../wireframes/Wireframe_03_Composer.png" alt="Wireframe 03: Desktop Frictionless Log Entry Composer">
+    <figcaption><strong>Figure 3 (1440&times;900):</strong> Frictionless Log Composer — 1-click status tagging, mandatory WCAG alt-text enforcement, and live Mastodon <code>Note</code> federation preview.</figcaption>
+  </figure>
+
+  <div class="two-col-fig">
+    <div>
+      <h3>Mobile &amp; PWA Strategy + Accessibility</h3>
+      <p><strong>Responsive Web + PWA First:</strong> At launch, Fieldnote ships as a single-column responsive web app with an installable PWA manifest, service-worker offline draft queue, and Web Share Target support so builders can share bench photos directly from a phone camera.</p>
+      <p><strong>Deferring Native iOS/Android Apps:</strong> Maintaining Swift and Kotlin codebases before product-market fit doubles engineering burn. Fieldnote defers native mobile apps until weekly active usage exceeds <strong>1,500 WAU</strong> <span class="tag">[Hypothesis]</span> and telemetry confirms heavy mobile camera-to-log and push-notification demand.</p>
+      <p><strong>WCAG 2.1 AA Compliance:</strong> All status pills pair icon + text + color (never color-only). Forms enforce explicit <code>&lt;label&gt;</code> bindings, visible <code>2px</code> teal focus rings, <code>J/K/C/P</code> keyboard navigation, <code>48&times;48px</code> mobile touch targets, and mandatory non-empty image alt-text propagated into ActivityPub <code>attachment.name</code>.</p>
+    </div>
+    <figure class="mobile-fig">
+      <img src="../wireframes/Wireframe_04_Mobile_Milestone.png" alt="Wireframe 04: Mobile Project Timeline and Reply-to-Milestone Action Sheet">
+      <figcaption><strong>Figure 4 (390&times;844):</strong> Mobile Timeline &amp; Author Action Sheet showing Promote to Milestone and Branch Sub-Log.</figcaption>
+    </figure>
+  </div>
+
+  <!-- PAGE 5: SECTION 3 - FOCUSED MVP & SCOPE DISCIPLINE -->
+  <h2>3. Focused MVP &amp; Scope Discipline (15% Weight)</h2>
+  <p>To ship a reliable federated platform within 13 weeks <span class="tag">[Estimate]</span>, v1 strictly isolates the core build-log and ActivityPub loop while deferring non-essential social or enterprise features.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 24%;">Area</th>
+        <th style="width: 38%;">In-Scope v1 MVP (Weeks 1–13)</th>
+        <th style="width: 38%;">Deliberately Deferred (v1.5 / v2)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Core Publishing</strong></td>
+        <td>60s Markdown logs, 5 status tags, 1–4 images with mandatory alt-text, Living Project Timeline.</td>
+        <td>Real-time collaborative editing, video transcoding, interactive CAD/Gerber 3D viewers.</td>
+      </tr>
+      <tr>
+        <td><strong>Signature Loop</strong></td>
+        <td><strong>Promote to Milestone</strong> &amp; <strong>Branch Sub-Log</strong> on local and federated replies.</td>
+        <td>Automated GitHub PR merge-to-log webhooks, multi-author project co-ownership.</td>
+      </tr>
+      <tr>
+        <td><strong>Federation (AP)</strong></td>
+        <td>WebFinger, Shared Inbox, HTTP Signatures, <code>Create/Note</code>, <code>Delete</code> Tombstones, <code>Follow</code>, <code>Move</code>.</td>
+        <td>Federated Quote-Posts (FEP-e232), custom Misskey emoji reactions, ActivityPub C2S API.</td>
+      </tr>
+      <tr>
+        <td><strong>Discovery &amp; Feeds</strong></td>
+        <td>Starter Packs, Mastodon <code>following.csv</code> import, <code>BLOCKED</code> triage rail, per-project RSS/Atom.</td>
+        <td>Algorithmic "For You" ranking, full-text cross-instance search, trending hashtags.</td>
+      </tr>
+      <tr>
+        <td><strong>Clients &amp; Auth</strong></td>
+        <td>Responsive Web + PWA, WebAuthn Passkeys, email magic links, 8 recovery codes.</td>
+        <td>Native iOS/Android apps (deferred until &gt;1,500 WAU <span class="tag">[Hypothesis]</span>), OAuth2 3rd-party apps.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Solving the Quiet / New Platform Problem</h3>
+  <ul>
+    <li><strong>Instant Fediverse Reach:</strong> Users follow any Mastodon, GoToSocial, or Misskey handle via WebFinger on Step 2 of onboarding; Fieldnote posts appear immediately in existing followers' home timelines.</li>
+    <li><strong>Curated Starter Packs &amp; CSV Import:</strong> New signups select topic-based maker packs (e.g., Open Hardware, Local-First Tools) or upload Mastodon's <code>following.csv</code> so their feed launches populated.</li>
+    <li><strong>Per-Project RSS/Atom &amp; README Badges:</strong> Every project exposes a standard <code>/p/&lt;slug&gt;/feed.atom</code> URL and an SVG status badge, letting builders syndicate updates without requiring readers to create an account.</li>
+  </ul>
+
+  <h3>Account Recovery &amp; Launch Moderation</h3>
+  <p><strong>Account Recovery:</strong> WebAuthn/Passkeys serve as primary authentication, backed by single-use email magic links and 8 downloadable offline recovery codes. For long-term portability, Fieldnote implements ActivityPub <code>Move</code> with <code>alsoKnownAs</code> verification so users can migrate followers to or from another instance.</p>
+  <p><strong>Launch Moderation:</strong> v1 ships with user-level <code>Block</code> and <code>Mute</code>, outbound/inbound <code>Flag</code> activity federation, importable FediBlock-compatible domain blocklists (suspend/silence), automatic Content Warning (<code>summary</code>) propagation, and a dedicated Admin Moderation Queue for reviewing flagged remote actors.</p>
+
+  <!-- PAGE 6: SECTION 4 - PRELIMINARY TECHNICAL APPROACH -->
+  <h2>4. Preliminary Technical Approach (20% Weight)</h2>
+  <p><strong>Stack Selection — Python/Django + Celery vs. TypeScript/Fedify:</strong> We recommend a clean-slate <strong>Python/Django + Celery modular monolith</strong> backed by PostgreSQL 16 (relational core + <code>JSONB</code> for raw ActivityPub payloads) and Redis. While TypeScript with <code>Fedify</code> offers strong typed AP primitives, Django provides mature ORM migrations for complex project/milestone graphs, built-in admin moderation tooling out of the box, and battle-tested Celery retry/backoff queues for unreliable remote Fediverse inboxes. Both stacks avoid Mastodon's Ruby monolith coupling.</p>
+
+  <figure>
+    <img src="../diagrams/05_system_architecture.png" alt="Fieldnote System Architecture and ActivityPub Federation Flow">
+    <figcaption><strong>Figure 5 (1200&times;680):</strong> Modular Monolith Architecture — Separates local Living Timeline state from asynchronous Redis/Celery ActivityPub delivery.</figcaption>
+  </figure>
+
+  <h3>Cross-Server Interoperability Test Matrix</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 22%;">ActivityPub Flow</th>
+        <th style="width: 19%;">Mastodon (4.x)</th>
+        <th style="width: 19%;">Misskey / Sharkey</th>
+        <th style="width: 20%;">GoToSocial</th>
+        <th style="width: 20%;">Pixelfed</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Follow / Accept</strong></td>
+        <td>WebFinger + signed <code>Accept</code></td>
+        <td>WebFinger + signed <code>Accept</code></td>
+        <td>Strict HTTP Sig on GET actor</td>
+        <td>Signed <code>Accept</code> + avatar sync</td>
+      </tr>
+      <tr>
+        <td><strong>Create (Note + Alt)</strong></td>
+        <td><code>summary</code> maps to CW; <code>name</code> to alt</td>
+        <td>Plain/HTML + attachment <code>name</code></td>
+        <td>Renders Markdown HTML cleanly</td>
+        <td>Requires image attachment + alt</td>
+      </tr>
+      <tr>
+        <td><strong>Inbound Reply</strong></td>
+        <td><code>inReplyTo</code> triggers promotion</td>
+        <td><code>inReplyTo</code> maps to timeline</td>
+        <td><code>inReplyTo</code> + thread context</td>
+        <td><code>inReplyTo</code> text reply</td>
+      </tr>
+      <tr>
+        <td><strong>Delete (Tombstone)</strong></td>
+        <td>Purges cached status on receipt</td>
+        <td>Purges note on <code>Delete</code></td>
+        <td>Purges cached note</td>
+        <td>Purges media + post</td>
+      </tr>
+      <tr>
+        <td><strong>Block / Flag</strong></td>
+        <td><code>Block</code> hidden; <code>Flag</code> to admin</td>
+        <td><code>Flag</code> queued for moderators</td>
+        <td>Strict block enforcement</td>
+        <td><code>Flag</code> queued for moderators</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <div class="callout-title">Honest Handling of ActivityPub Visibility &amp; Deletion Limitations</div>
+    <p style="margin:0;"><strong>No Cryptographic Privacy:</strong> <code>Followers-only</code> visibility relies on remote servers honoring <code>to</code>/<code>cc</code> addressing; Fieldnote labels this explicitly as <em>Best Effort</em> in the composer. Similarly, <code>Delete</code> Tombstones remove posts on compliant servers but cannot guarantee deletion from offline caches or third-party relays.</p>
+  </div>
+
+  <!-- PAGE 7: SECTION 5 - DELIVERY & OPERATING PLAN -->
+  <h2>5. Delivery &amp; Operating Plan (15%–20% Weight)</h2>
+  <p>All timelines, effort bands, and infrastructure figures below are <span class="tag">[Estimates]</span> based on a 2–3 person senior engineering/design squad, subject to Phase 0 discovery validation.</p>
+
+  <h3>13-Week Phased Delivery Roadmap <span class="tag">[Estimate]</span></h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 22%;">Phase &amp; Window</th>
+        <th style="width: 48%;">Core Deliverables</th>
+        <th style="width: 30%;">Exit Gate</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Phase 0: Discovery</strong><br>(Weeks 1–2)</td>
+        <td>Creator interviews (10 builders), AP interop spike against local Mastodon/GTS containers, schema lock.</td>
+        <td>Signed-off PRD, fixed-price v1 quote, passing AP spike.</td>
+      </tr>
+      <tr>
+        <td><strong>Phase 1: Core Web</strong><br>(Weeks 3–6)</td>
+        <td>Django/Postgres core, Living Timelines, 60s composer + alt-text gate, Passkeys, Starter Packs, RSS/Atom.</td>
+        <td>Internal dogfooding; WCAG 2.1 AA automated + manual audit.</td>
+      </tr>
+      <tr>
+        <td><strong>Phase 2: Federation</strong><br>(Weeks 7–10)</td>
+        <td>Celery outbound queue, Shared Inbox, HTTP Signatures, Reply-to-Milestone &amp; Branching, Moderation Queue.</td>
+        <td>Green Cross-Server Interop Matrix across 4 AP servers.</td>
+      </tr>
+      <tr>
+        <td><strong>Phase 3: Closed Alpha</strong><br>(Weeks 11–13)</td>
+        <td>Seed 15–20 indie builders, load-test fan-out queue, R2/CDN hardening, public AGPL-3.0 repo launch.</td>
+        <td>50+ active timelines, &lt;1% AP delivery error rate <span class="tag">[Hypothesis]</span>.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Indicative Effort &amp; Cost Bands <span class="tag">[Estimate]</span></h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 30%;">Workstream</th>
+        <th class="num" style="width: 20%;">Effort Band</th>
+        <th class="num" style="width: 22%;">Cost Range (USD)</th>
+        <th style="width: 28%;">Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Phase 0: Paid Discovery</strong></td>
+        <td class="num">2 weeks</td>
+        <td class="num">$6,000 – $9,000</td>
+        <td>De-risks AP interop &amp; schema</td>
+      </tr>
+      <tr>
+        <td><strong>Web MVP (Phases 1–3)</strong></td>
+        <td class="num">11 weeks</td>
+        <td class="num">$42,000 – $64,000</td>
+        <td>2–3 senior engineers + UX</td>
+      </tr>
+      <tr>
+        <td><strong>Later Native Mobile (v2)</strong></td>
+        <td class="num">8–10 weeks</td>
+        <td class="num">$32,000 – $48,000</td>
+        <td>Deferred until &gt;1,500 WAU</td>
+      </tr>
+      <tr>
+        <td><strong>Ongoing Maintenance</strong></td>
+        <td class="num">15–20 hrs/mo</td>
+        <td class="num">$2,200 – $3,200/mo</td>
+        <td>Security, AP spec updates, ops</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Monthly Infrastructure Cost Estimate <span class="tag">[Assumption]</span></h3>
+  <p><strong>Baseline Assumptions:</strong> <code>1,000 MAU</code>, <code>200 DAU</code>, <code>2 posts/user/week</code> (~8,600 posts/mo), <code>40%</code> with an <code>800 KB</code> optimized WebP/PNG (~2.8 GB/mo new storage), and <code>~150 GB/mo</code> CDN media egress.</p>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 34%;">Component</th>
+        <th style="width: 44%;">Specification</th>
+        <th class="num" style="width: 22%;">Est. Monthly Cost</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>App + Celery Workers</strong></td>
+        <td>4 vCPU / 8 GB RAM VPS (Hetzner / DigitalOcean)</td>
+        <td class="num">$24 – $40</td>
+      </tr>
+      <tr>
+        <td><strong>Managed PostgreSQL 16 + Redis</strong></td>
+        <td>2 vCPU / 4 GB DB + 1 GB Redis (automated daily backups)</td>
+        <td class="num">$30 – $50</td>
+      </tr>
+      <tr>
+        <td><strong>Object Storage + CDN</strong></td>
+        <td>Cloudflare R2 (zero egress fee) + CDN image proxy</td>
+        <td class="num">$5 – $10</td>
+      </tr>
+      <tr>
+        <td><strong>Transactional Email &amp; DNS</strong></td>
+        <td>Postmark / SES (magic links, moderation alerts)</td>
+        <td class="num">$6 – $10</td>
+      </tr>
+      <tr>
+        <td><strong>Total Operating Baseline</strong></td>
+        <td><em>Scales linearly; zero per-seat SaaS lock-in</em></td>
+        <td class="num"><strong>$65 – $110/mo</strong></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p><strong>Top 4 Technical Unknowns Requiring Paid Discovery:</strong> (1) Shared-inbox fan-out latency spikes when a builder has 5,000+ remote followers; (2) Handling Mastodon vs. Misskey HTML/Markdown sanitization edge cases for code blocks; (3) Key-rotation ergonomics for HTTP Signatures during zero-downtime deploys; (4) Storage/egress abuse mitigation for unauthenticated remote media proxying.</p>
+
+  <!-- PAGE 8: SECTION 6 - FIRST COMMUNITY, OPEN-SOURCE & HANDOVER PLAN -->
+  <h2>6. First Community, Open-Source &amp; Handover Plan (15% Weight)</h2>
+
+  <h3>Playbook: Recruiting the First 100 Active Users</h3>
+  <ol>
+    <li><strong>Pre-Launch Cohort (Users 1–20):</strong> Hand-recruit 15–20 active hardware and indie-tool builders from Fosstodon, Hackaday, and local makerspaces during Week 10. Pair each with a 15-minute onboarding session to seed 3+ live Living Project Timelines before public launch.</li>
+    <li><strong>Weekly "Demo Fridays" Curator Bot (Users 21–60):</strong> Launch an official <code>@demo@fieldnote.org</code> ActivityPub bot that boosts every <code>SHIPPED</code> or <code>SOLVED</code> milestone posted on Fridays, giving solo builders immediate cross-instance visibility on Mastodon.</li>
+    <li><strong>1-Click GitHub README Live Changelog Badges (Users 61–100):</strong> Every Fieldnote project generates a copy-pasteable SVG badge (<code>&lt;img src="https://fieldnote.org/p/slug/badge.svg"&gt;</code>) showing current status (<code>PROTOTYPE</code> / <code>BLOCKED</code> / <code>SHIPPED</code>) and latest milestone—turning open-source repos into a self-sustaining acquisition loop.</li>
+  </ol>
+
+  <h3>Open-Source Governance &amp; Developer Experience</h3>
+  <ul>
+    <li><strong>Dual-License Strategy:</strong> Core server and web app licensed under <strong>AGPL-3.0</strong> (preventing closed-source SaaS enclosures while preserving Fediverse freedoms); ActivityPub schema helpers and client SDKs licensed under <strong>MIT / Apache-2.0</strong>.</li>
+    <li><strong>Single-Command Local Federation Harness:</strong> Repository ships with <code>docker-compose.yml</code> spinning up Fieldnote, PostgreSQL, Redis, and a pre-wired GoToSocial/Mastodon local test container plus <code>CONTRIBUTING.md</code> and <code>GOOD_FIRST_ISSUE</code> labels.</li>
+  </ul>
+
+  <h3>Third-Party Assets, Fonts, Icons &amp; Dependencies License Disclosure</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 26%;">Asset / Dependency</th>
+        <th style="width: 22%;">Version / Source</th>
+        <th style="width: 18%;">License</th>
+        <th style="width: 34%;">Usage in Fieldnote</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Python / Django + Celery</strong></td>
+        <td>Django 5.x, Celery 5.x</td>
+        <td>BSD-3-Clause</td>
+        <td>Backend modular monolith &amp; async worker queue</td>
+      </tr>
+      <tr>
+        <td><strong>PostgreSQL 16 &amp; Redis</strong></td>
+        <td>PG 16, Redis 7 / Valkey</td>
+        <td>PostgreSQL / BSD-3</td>
+        <td>Relational store, JSONB AP payloads, job broker</td>
+      </tr>
+      <tr>
+        <td><strong>HTMX &amp; Alpine.js</strong></td>
+        <td>htmx 2.x, Alpine 3.x</td>
+        <td>BSD-0 / MIT</td>
+        <td>Progressive web UI &amp; action sheet interactivity</td>
+      </tr>
+      <tr>
+        <td><strong>Inter &amp; DejaVu Sans Mono</strong></td>
+        <td>rsms/inter, DejaVu</td>
+        <td>SIL OFL 1.1 / Bitstream</td>
+        <td>UI typography, wireframes, and proposal PDF</td>
+      </tr>
+      <tr>
+        <td><strong>Lucide Icons (Planned UI)</strong></td>
+        <td>lucide-icons</td>
+        <td>ISC License</td>
+        <td>Accessible vector UI &amp; status icons (paired w/ text)</td>
+      </tr>
+      <tr>
+        <td><strong>Custom Wireframes &amp; Diagrams</strong></td>
+        <td>Authored for Fieldnote</td>
+        <td>CC-BY-4.0 / AGPL-3.0</td>
+        <td>4 SVG/PNG wireframes + System Architecture diagram</td>
+      </tr>
+    </tbody>
+  </table>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680">
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+</marker>
+<marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M 0 1 L 10 5 L 0 9 z" fill="#0F766E"/>
+</marker>
+</defs>
+<rect width="1200" height="680" fill="#F8FAFC"/>
+<rect x="0" y="0" width="1200" height="64" fill="#0F172A"/>
+<text x="36" y="34" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="18" font-weight="800" fill="#FFFFFF">Fieldnote — System Architecture &amp; ActivityPub Federation Flow</text>
+<text x="36" y="52" font-family="'DejaVu Sans Mono', monospace" font-size="11" fill="#99F6E4">Clean-Slate Modular Monolith (Python/Django + Celery) • Standalone Identity &amp; Living Timelines</text>
+<rect x="36" y="96" width="210" height="440" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<rect x="36" y="96" width="210" height="34" rx="10" fill="#F1F5F9"/>
+<text x="141" y="118" text-anchor="middle" font-family="'DejaVu Sans Mono', monospace" font-size="11" font-weight="700" fill="#0F172A">1. CLIENT LAYER</text>
+<rect x="52" y="148" width="178" height="110" rx="8" fill="#F0FDFA" stroke="#0F766E"/>
+<text x="141" y="174" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13" font-weight="700" fill="#0F172A">Responsive Web / PWA</text>
+<text x="141" y="194" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11" fill="#334155">HTMX + Alpine / TS</text>
+<text x="141" y="212" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11" fill="#334155">Service Worker Cache</text>
+<text x="141" y="230" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11" fill="#334155">WebAuthn Passkeys</text>
+<rect x="52" y="276" width="178" height="100" rx="8" fill="#F1F5F9" stroke="#CBD5E1"/>
+<text x="141" y="302" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13" font-weight="700" fill="#0F172A">RSS / Atom Feeds</text>
+<text x="141" y="322" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11" fill="#334155">Per-Project &amp; User</text>
+<text x="141" y="340" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11" fill="#334155">Embeddable README</text>
+<text x="141" y="358" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11" fill="#334155">Changelog Badges</text>
+<rect x="52" y="394" width="178" height="122" rx="8" fill="#F1F5F9" stroke="#CBD5E1"/>
+<text x="141" y="420" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">WCAG 2.1 AA</text>
+<text x="141" y="440" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11" fill="#334155">Keyboard J/K/C/P</text>
+<text x="141" y="458" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11" fill="#334155">Mandatory Alt-Text</text>
+<text x="141" y="476" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11" fill="#334155">44px Touch Targets</text>
+<rect x="296" y="96" width="290" height="440" rx="10" fill="#FFFFFF" stroke="#0F766E" stroke-width="2"/>
+<rect x="296" y="96" width="290" height="34" rx="10" fill="#0F766E"/>
+<text x="441" y="118" text-anchor="middle" font-family="'DejaVu Sans Mono', monospace" font-size="11" font-weight="700" fill="#FFFFFF">2. MODULAR MONOLITH (DJANGO + CELERY)</text>
+<rect x="314" y="148" width="254" height="84" rx="8" fill="#F1F5F9" stroke="#CBD5E1"/>
+<text x="441" y="172" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13" font-weight="700" fill="#0F172A">Core Projects &amp; Build Logs</text>
+<text x="441" y="192" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11" fill="#334155">Living Timelines • Status Tags</text>
+<text x="441" y="210" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11" fill="#334155">Reply-to-Milestone &amp; Branching</text>
+<rect x="314" y="246" width="254" height="96" rx="8" fill="#F0FDFA" stroke="#0F766E"/>
+<text x="441" y="270" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13" font-weight="700" fill="#0F766E">ActivityPub Federation Engine</text>
+<text x="441" y="290" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11" fill="#334155">WebFinger • NodeInfo • Shared Inbox</text>
+<text x="441" y="308" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11" fill="#334155">HTTP Signatures (draft-cavage/RFC9421)</text>
+<text x="441" y="326" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11" fill="#334155">Note/Article Mapper &amp; Tombstones</text>
+<rect x="314" y="356" width="254" height="78" rx="8" fill="#F1F5F9" stroke="#CBD5E1"/>
+<text x="441" y="380" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13" font-weight="700" fill="#0F172A">Trust, Safety &amp; Moderation</text>
+<text x="441" y="400" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11" fill="#334155">Domain Blocklists • CW Summary</text>
+<text x="441" y="418" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11" fill="#334155">Flag Federation • Admin Queue</text>
+<rect x="314" y="448" width="254" height="70" rx="8" fill="#F1F5F9" stroke="#CBD5E1"/>
+<text x="441" y="472" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13" font-weight="700" fill="#0F172A">Identity &amp; Auth</text>
+<text x="441" y="492" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11" fill="#334155">WebAuthn • Magic Link • AP Move</text>
+<rect x="636" y="96" width="250" height="440" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<rect x="636" y="96" width="250" height="34" rx="10" fill="#F1F5F9"/>
+<text x="761" y="118" text-anchor="middle" font-family="'DejaVu Sans Mono', monospace" font-size="11" font-weight="700" fill="#0F172A">3. DATA &amp; DELIVERY</text>
+<rect x="654" y="148" width="214" height="114" rx="8" fill="#F1F5F9" stroke="#CBD5E1"/>
+<text x="761" y="174" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13" font-weight="700" fill="#0F172A">PostgreSQL 16</text>
+<text x="761" y="194" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11" fill="#334155">Users, Projects, Logs,</text>
+<text x="761" y="212" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11" fill="#334155">Milestones &amp; Follow Graph</text>
+<text x="761" y="230" text-anchor="middle" font-family="'DejaVu Sans Mono', monospace" font-size="10.5" fill="#0F766E">+ JSONB AP Payloads</text>
+<rect x="654" y="278" width="214" height="114" rx="8" fill="#F0FDFA" stroke="#0F766E"/>
+<text x="761" y="304" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13" font-weight="700" fill="#0F766E">Redis + Celery Workers</text>
+<text x="761" y="324" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11" fill="#334155">Outbound AP Delivery Queue</text>
+<text x="761" y="342" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11" fill="#334155">Exponential Retry / Backoff</text>
+<text x="761" y="360" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11" fill="#334155">Dead-Instance Circuit Breaker</text>
+<rect x="654" y="408" width="214" height="108" rx="8" fill="#F1F5F9" stroke="#CBD5E1"/>
+<text x="761" y="434" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13" font-weight="700" fill="#0F172A">S3 / Cloudflare R2 + CDN</text>
+<text x="761" y="454" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11" fill="#334155">Schematics, Photos &amp; Media</text>
+<text x="761" y="472" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11" fill="#334155">EXIF Strip + WebP Resize</text>
+<text x="761" y="490" text-anchor="middle" font-family="'DejaVu Sans Mono', monospace" font-size="10.5" fill="#64748B">Zero Egress Fee (R2)</text>
+<rect x="944" y="96" width="220" height="440" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<rect x="944" y="96" width="220" height="34" rx="10" fill="#0F172A"/>
+<text x="1054" y="118" text-anchor="middle" font-family="'DejaVu Sans Mono', monospace" font-size="11" font-weight="700" fill="#FFFFFF">4. EXTERNAL FEDIVERSE</text>
+<rect x="962" y="152" width="184" height="74" rx="8" fill="#F1F5F9" stroke="#CBD5E1"/>
+<text x="1054" y="178" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13" font-weight="700" fill="#0F172A">Mastodon</text>
+<text x="1054" y="198" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11" fill="#64748B">Notes, Replies, CW, Move</text>
+<rect x="962" y="242" width="184" height="74" rx="8" fill="#F1F5F9" stroke="#CBD5E1"/>
+<text x="1054" y="268" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13" font-weight="700" fill="#0F172A">Misskey / Sharkey</text>
+<text x="1054" y="288" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11" fill="#64748B">Notes, Reactions, Quotes</text>
+<rect x="962" y="332" width="184" height="74" rx="8" fill="#F1F5F9" stroke="#CBD5E1"/>
+<text x="1054" y="358" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13" font-weight="700" fill="#0F172A">GoToSocial</text>
+<text x="1054" y="378" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11" fill="#64748B">Lightweight AP Interop</text>
+<rect x="962" y="422" width="184" height="74" rx="8" fill="#F1F5F9" stroke="#CBD5E1"/>
+<text x="1054" y="448" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13" font-weight="700" fill="#0F172A">Pixelfed</text>
+<text x="1054" y="468" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11" fill="#64748B">Image + Alt-Text Logs</text>
+<line x1="246" y1="205" x2="294" y2="205" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="296" y1="225" x2="248" y2="225" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="271" y="196" text-anchor="middle" font-family="'DejaVu Sans Mono', monospace" font-size="9.5" fill="#64748B">HTTPS</text>
+<line x1="586" y1="190" x2="634" y2="190" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="586" y1="315" x2="634" y2="315" stroke="#0F766E" stroke-width="2" marker-end="url(#arrow-teal)"/>
+<line x1="586" y1="455" x2="634" y2="455" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="886" y1="305" x2="942" y2="305" stroke="#0F766E" stroke-width="2.2" marker-end="url(#arrow-teal)"/>
+<text x="914" y="294" text-anchor="middle" font-family="'DejaVu Sans Mono', monospace" font-size="9" font-weight="700" fill="#0F766E">HTTP Sig</text>
+<path d="M 944 510 L 915 510 L 915 566 L 441 566 L 441 538" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="545" y="553" width="410" height="24" rx="4" fill="#F8FAFC"/>
+<text x="750" y="569" text-anchor="middle" font-family="'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#0F172A">Inbound Replies / Follows -&gt; /inbox (Verify HTTP Sig)</text>
+<rect x="36" y="596" width="1128" height="62" rx="8" fill="#0F172A"/>
+<text x="56" y="621" font-family="'DejaVu Sans Mono', monospace" font-size="11" font-weight="700" fill="#99F6E4">WHY CLEAN-SLATE MODULAR MONOLITH (NOT A MASTODON FORK):</text>
+<text x="56" y="641" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11.5" fill="#E2E8F0">Fieldnote models Projects, Living Timelines, and Reply-to-Milestone Promotions as first-class relational tables rather than hacking status threads onto Mastodon.</text>
+</svg>
